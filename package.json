@@ -4,6 +4,10 @@
   "description": "Dynatrace REST Client for Visual Studio Code — send HTTP requests and view responses in-editor",
   "version": "0.1.0",
   "publisher": "dynatrace",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/weidingerhp/dynatrace-vscode-rest-client.git"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },
