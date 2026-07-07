@@ -1,0 +1,106 @@
+{
+  "name": "rest.client",
+  "displayName": "Dynatrace REST Client",
+  "description": "Dynatrace REST Client for Visual Studio Code — send HTTP requests and view responses in-editor",
+  "version": "0.1.0",
+  "publisher": "dynatrace",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["rest", "http", "client", "api"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "http",
+        "aliases": ["HTTP", "http"],
+        "extensions": [".http", ".rest"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "http",
+        "scopeName": "source.http",
+        "path": "./syntaxes/http.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "dynatrace.rest.client.sendRequest",
+        "title": "Send Request",
+        "category": "Dynatrace REST Client"
+      },
+      {
+        "command": "dynatrace.rest.client.sendAllRequests",
+        "title": "Send All Requests",
+        "category": "Dynatrace REST Client"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "dynatrace.rest.client.sendRequest",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorTextFocus && editorLangId == http"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorLangId == http",
+          "command": "dynatrace.rest.client.sendRequest",
+          "group": "restclient"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Dynatrace REST Client",
+      "properties": {
+        "dynatrace.rest.client.defaultHeaders": {
+          "type": "object",
+          "default": { "User-Agent": "dynatrace-rest-client" },
+          "description": "Default headers sent with every request"
+        },
+        "dynatrace.rest.client.timeoutMs": {
+          "type": "number",
+          "default": 30000,
+          "description": "Request timeout in milliseconds (0 = no timeout)"
+        },
+        "dynatrace.rest.client.followRedirects": {
+          "type": "boolean",
+          "default": true,
+          "description": "Follow HTTP redirects automatically"
+        },
+        "dynatrace.rest.client.showResponseInDifferentTab": {
+          "type": "boolean",
+          "default": false,
+          "description": "Open each response in its own tab"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node ./out/test/runTests.js",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "axios": "^1.7.0"
+  }
+}

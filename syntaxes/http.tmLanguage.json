@@ -1,0 +1,46 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "HTTP",
+  "scopeName": "source.http",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#request-separator" },
+    { "include": "#request-line" },
+    { "include": "#header" },
+    { "include": "#variable-definition" }
+  ],
+  "repository": {
+    "comment": {
+      "match": "^\\s*(#.*)$",
+      "captures": {
+        "1": { "name": "comment.line.number-sign.http" }
+      }
+    },
+    "request-separator": {
+      "match": "^###.*$",
+      "name": "keyword.other.separator.http"
+    },
+    "request-line": {
+      "match": "^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|CONNECT|TRACE)\\s+(\\S+)\\s*(HTTP/\\d\\.\\d)?",
+      "captures": {
+        "1": { "name": "keyword.control.http.method" },
+        "2": { "name": "string.other.url.http" },
+        "3": { "name": "constant.language.http.version" }
+      }
+    },
+    "header": {
+      "match": "^([\\w-]+)\\s*:\\s*(.+)$",
+      "captures": {
+        "1": { "name": "keyword.other.header-name.http" },
+        "2": { "name": "string.other.header-value.http" }
+      }
+    },
+    "variable-definition": {
+      "match": "^@([\\w]+)\\s*=\\s*(.+)$",
+      "captures": {
+        "1": { "name": "variable.other.http" },
+        "2": { "name": "string.other.http" }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+@baseUrl = https://jsonplaceholder.typicode.com
+
+### Get a list of posts
+GET {{baseUrl}}/posts
+Accept: application/json
+
+### Get a single post
+GET {{baseUrl}}/posts/1
+
+### Create a new post
+POST {{baseUrl}}/posts
+Content-Type: application/json
+
+{
+  "title": "Hello REST Client",
+  "body": "This is a test post",
+  "userId": 1
+}
+
+### Update a post
+PUT {{baseUrl}}/posts/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "Updated title",
+  "body": "Updated body",
+  "userId": 1
+}
+
+### Delete a post
+DELETE {{baseUrl}}/posts/1
