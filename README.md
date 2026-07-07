@@ -41,7 +41,7 @@ Via the VS Code UI:
 
 Via the command line:
 ```bash
-code --install-extension rest.client-0.1.0.vsix
+code --install-extension rest-client-0.1.0.vsix
 ```
 
 Reload VS Code (`Ctrl+Shift+P` → **Reload Window**) after installing.
@@ -82,7 +82,7 @@ npm install -g @vscode/vsce
 
 ```bash
 vsce package
-# produces: dynatrace-rest.client-0.1.0.vsix
+# produces: dynatrace-rest-client-0.1.0.vsix
 ```
 
 **4a. Install via the VS Code UI**
@@ -95,7 +95,7 @@ vsce package
 **4b. Install via the command line**
 
 ```bash
-code --install-extension dynatrace-rest.client-0.1.0.vsix
+code --install-extension dynatrace-rest-client-0.1.0.vsix
 ```
 
 Restart VS Code (or reload the window with `Ctrl+Shift+P` → **Reload Window**) after installing.

@@ -1,5 +1,5 @@
 {
-  "name": "rest.client",
+  "name": "rest-client",
   "displayName": "Dynatrace REST Client",
   "description": "Dynatrace REST Client for Visual Studio Code — send HTTP requests and view responses in-editor",
   "version": "0.1.0",
@@ -88,7 +88,7 @@
     "pretest": "npm run compile",
     "test": "node ./out/test/runTests.js",
     "lint": "eslint src --ext ts",
-    "package": "vsce package"
+    "package": "npx @vscode/vsce package --no-dependencies"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
